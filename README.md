@@ -6,6 +6,8 @@ A browser-based drum machine built with HTML, CSS, and JavaScript. No downloads 
 
 **[Play the drum machine](https://tchidley.github.io/drum-machine/)**
 
+![Electric drum pad set](https://raw.githubusercontent.com/tchidley/drum-machine/main/electric-drum-set.png)
+
 ## ✨ Features
 
 - **Nine playable drum pads** — kick, snare, clap, closed and open hi-hat, crash, and three toms
