@@ -56,7 +56,7 @@ function getMeter() {
 function updateFrequency() {
   const { denominator } = getMeter();
   const bpm = Number(tempoSlider.value);
-  const frequency = bpm * 4 / denominator / 60;
+  const frequency = bpm * denominator / 4 / 60;
   document.querySelector('#frequencyValue').textContent = frequency.toFixed(2);
   document.querySelector('#beatPeriod').textContent = `${(1 / frequency).toFixed(2)} s per beat`;
   document.querySelector('#beatUnitLabel').textContent = denominator === 4 ? 'quarter-note pulses' : 'eighth-note pulses';
