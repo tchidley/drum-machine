@@ -1,12 +1,13 @@
 const tracks = [
   { id: 'kick', name: 'Kick', icon: 'K', acousticHz: 60, electronicHz: 52 },
   { id: 'snare', name: 'Snare', icon: 'S', acousticHz: 185, electronicHz: 200 },
+  { id: 'clap', name: 'Clap', icon: 'CL', acousticHz: 1200, electronicHz: 1600 },
   { id: 'closedHat', name: 'Closed hat', icon: 'H', acousticHz: 7200, electronicHz: 8500 },
   { id: 'openHat', name: 'Open hat', icon: 'O', acousticHz: 5600, electronicHz: 6800 },
+  { id: 'crash', name: 'Crash', icon: 'C', acousticHz: 4200, electronicHz: 5200 },
   { id: 'highTom', name: 'High tom', icon: 'T1', acousticHz: 220, electronicHz: 260 },
   { id: 'midTom', name: 'Mid tom', icon: 'T2', acousticHz: 150, electronicHz: 180 },
-  { id: 'floorTom', name: 'Floor tom', icon: 'T3', acousticHz: 90, electronicHz: 105 },
-  { id: 'crash', name: 'Crash', icon: 'C', acousticHz: 4200, electronicHz: 5200 }
+  { id: 'floorTom', name: 'Floor tom', icon: 'T3', acousticHz: 90, electronicHz: 105 }
 ];
 
 const grooves = {
@@ -15,15 +16,15 @@ const grooves = {
     openHat: [14], crash: [0]
   },
   funk: {
-    kick: [0, 6, 10], snare: [4, 12, 14], closedHat: [0, 2, 4, 6, 8, 10, 12, 14],
+    kick: [0, 6, 10], snare: [4, 12, 14], clap: [12], closedHat: [0, 2, 4, 6, 8, 10, 12, 14],
     openHat: [7, 15], highTom: [11]
   },
   jazz: {
-    kick: [0, 10], snare: [4, 12], closedHat: [4, 12],
+    kick: [0, 10], snare: [4, 12], clap: [12], closedHat: [4, 12],
     openHat: [2, 6, 10, 14], midTom: [14], crash: [0]
   },
   disco: {
-    kick: [0, 4, 8, 12], snare: [4, 12], closedHat: [0, 2, 4, 6, 8, 10, 12, 14],
+    kick: [0, 4, 8, 12], snare: [4, 12], clap: [4, 12], closedHat: [0, 2, 4, 6, 8, 10, 12, 14],
     openHat: [2, 6, 10, 14], crash: [0]
   }
 };
@@ -150,13 +151,16 @@ function renderKitPads() {
 
     const surface = document.createElement('span');
     surface.className = 'pad-surface';
+    const icon = document.createElement('span');
+    icon.className = 'pad-icon';
+    icon.textContent = track.icon;
     const label = document.createElement('span');
     label.className = 'pad-name';
     label.textContent = track.name;
     const hits = document.createElement('span');
     hits.className = 'pad-hits';
     hits.textContent = count ? `${count} HITS` : 'TAP TO PLAY';
-    surface.append(label, hits);
+    surface.append(icon, label, hits);
     pad.append(surface);
     pad.addEventListener('click', () => {
       pad.classList.remove('is-hit');
@@ -255,6 +259,11 @@ function playSound(track, time) {
     case 'snare':
       makeNoise(time, 0.22, 'highpass', electronic ? 1200 : 850, electronic ? 0.42 : 0.48);
       makeTone(time, electronic ? 210 : 190, electronic ? 175 : 145, 0.12, electronic ? 'triangle' : 'sine', 0.38);
+      break;
+    case 'clap':
+      makeNoise(time, 0.025, 'highpass', electronic ? 1700 : 1300, 0.34);
+      makeNoise(time + 0.035, 0.035, 'highpass', electronic ? 1700 : 1300, 0.3);
+      makeNoise(time + 0.075, 0.075, 'highpass', electronic ? 1500 : 1100, 0.24);
       break;
     case 'closedHat':
       makeNoise(time, 0.055, 'highpass', electronic ? 6500 : 7200, 0.22);
