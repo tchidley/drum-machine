@@ -145,7 +145,7 @@ function renderKitPads() {
     pad.type = 'button';
     pad.className = `kit-pad kit-pad-${track.id}${count ? ' has-pattern' : ''}`;
     pad.dataset.track = track.id;
-    pad.setAttribute('aria-label', `Play ${track.name}${count ? `, ${count} pattern hits per bar` : ''}`);
+    pad.setAttribute('aria-label', `Play ${track.name}${count ? `, ${count} pattern ${count === 1 ? 'hit' : 'hits'} per bar` : ''}`);
     pad.title = `Play ${track.name}`;
 
     const surface = document.createElement('span');
