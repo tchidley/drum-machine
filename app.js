@@ -34,6 +34,7 @@ const meterSelect = document.querySelector('#meterSelect');
 const styleSelect = document.querySelector('#styleSelect');
 const kitSelect = document.querySelector('#kitSelect');
 const sequencer = document.querySelector('#sequencer');
+const kitPads = document.querySelector('#kitPads');
 const playButton = document.querySelector('#playButton');
 const statusText = document.querySelector('#statusText');
 const volumeSlider = document.querySelector('#volumeSlider');
@@ -133,12 +134,48 @@ function renderSequencer() {
     grid.append(row);
   }
   sequencer.replaceChildren(grid);
+  renderKitPads();
+}
+
+function renderKitPads() {
+  const pads = document.createDocumentFragment();
+  for (const track of tracks) {
+    const pad = document.createElement('button');
+    const count = pattern[track.id].filter(Boolean).length;
+    pad.type = 'button';
+    pad.className = `kit-pad kit-pad-${track.id}${count ? ' has-pattern' : ''}`;
+    pad.dataset.track = track.id;
+    pad.setAttribute('aria-label', `Play ${track.name}${count ? `, ${count} pattern hits per bar` : ''}`);
+    pad.title = `Play ${track.name}`;
+
+    const surface = document.createElement('span');
+    surface.className = 'pad-surface';
+    const label = document.createElement('span');
+    label.className = 'pad-name';
+    label.textContent = track.name;
+    const hits = document.createElement('span');
+    hits.className = 'pad-hits';
+    hits.textContent = count ? `${count} HITS` : 'TAP TO PLAY';
+    surface.append(label, hits);
+    pad.append(surface);
+    pad.addEventListener('click', () => {
+      pad.classList.remove('is-hit');
+      void pad.offsetWidth;
+      pad.classList.add('is-hit');
+      window.setTimeout(() => pad.classList.remove('is-hit'), 180);
+      previewTrack(track);
+    });
+    pads.append(pad);
+  }
+  kitPads.replaceChildren(pads);
+  document.querySelector('#kitStage').classList.toggle('is-electronic', kitSelect.value === 'electronic');
 }
 
 function toggleStep(trackId, index, button) {
   pattern[trackId][index] = !pattern[trackId][index];
   button.classList.toggle('is-active', pattern[trackId][index]);
   button.setAttribute('aria-pressed', String(pattern[trackId][index]));
+  renderKitPads();
   if (pattern[trackId][index]) {
     const track = tracks.find(item => item.id === trackId);
     previewTrack(track);
@@ -262,10 +299,14 @@ function scheduleStep(step, time) {
     if (!isPlaying) return;
     document.querySelectorAll('.step-button.is-playing').forEach(button => button.classList.remove('is-playing'));
     document.querySelectorAll('.track-row.is-current').forEach(row => row.classList.remove('is-current'));
+    document.querySelectorAll('.kit-pad.is-playing').forEach(pad => pad.classList.remove('is-playing'));
     document.querySelectorAll(`.step-button[data-step="${step}"]`).forEach(button => button.classList.add('is-playing'));
     document.querySelectorAll('.track-row').forEach(row => {
       const active = pattern[row.dataset.track][step];
-      if (active) row.classList.add('is-current');
+      if (active) {
+        row.classList.add('is-current');
+        document.querySelector(`.kit-pad[data-track="${row.dataset.track}"]`)?.classList.add('is-playing');
+      }
     });
   }, delay);
 }
@@ -287,6 +328,7 @@ function stopPlayback() {
   statusText.textContent = 'READY TO PLAY';
   document.querySelectorAll('.step-button.is-playing').forEach(button => button.classList.remove('is-playing'));
   document.querySelectorAll('.track-row.is-current').forEach(row => row.classList.remove('is-current'));
+  document.querySelectorAll('.kit-pad.is-playing').forEach(pad => pad.classList.remove('is-playing'));
 }
 
 async function startPlayback() {
@@ -336,6 +378,7 @@ styleSelect.addEventListener('change', () => {
 kitSelect.addEventListener('change', () => {
   document.querySelector('#kitHint').textContent = kitSelect.value === 'electronic'
     ? 'Punchy, synthesized drum tones' : 'Warm, natural drum tones';
+  document.querySelector('#kitStage').classList.toggle('is-electronic', kitSelect.value === 'electronic');
   const track = tracks.find(item => document.querySelector('#soundFrequency').textContent.startsWith(item.name));
   if (track) showSoundFrequency(track);
 });

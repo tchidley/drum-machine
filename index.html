@@ -89,7 +89,7 @@
       <section class="sequencer-panel" aria-labelledby="sequencerTitle">
         <div class="sequencer-header">
           <div>
-            <p class="eyebrow">STEP SEQUENCER</p>
+            <p class="eyebrow">PLAY THE KIT · TAP ANY DRUM</p>
             <h2 id="sequencerTitle">Make it yours<span class="bar-count" id="barCount">16 STEPS</span></h2>
           </div>
           <div class="transport">
@@ -101,6 +101,13 @@
           </div>
         </div>
 
+        <div class="kit-stage" id="kitStage" aria-label="Interactive drum kit">
+          <div class="kit-backdrop" aria-hidden="true"></div>
+          <div class="kit-pads" id="kitPads"></div>
+          <div class="kit-caption"><span class="kit-caption-line"></span> A KIT THAT'S YOURS <span class="kit-caption-line"></span></div>
+        </div>
+
+        <div class="grid-heading"><span>SEQUENCE YOUR GROOVE</span><span>CLICK A STEP TO TOGGLE IT</span></div>
         <div class="sequencer-scroll">
           <div class="sequencer" id="sequencer" aria-label="Drum pattern step sequencer"></div>
         </div>
@@ -108,7 +115,7 @@
         <div class="sequencer-footer">
           <span><span class="legend-dot active-dot"></span> Active hit</span>
           <span><span class="legend-dot playhead-dot"></span> Playhead</span>
-          <span class="frequency-note" id="soundFrequency">Tap a drum row to preview its tone.</span>
+          <span class="frequency-note" id="soundFrequency">Tap a drum in the kit to preview its tone.</span>
         </div>
       </section>
 
