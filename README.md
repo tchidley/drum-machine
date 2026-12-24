@@ -56,3 +56,7 @@ The app is made up of `index.html`, `styles.css`, and `app.js`.
 ## 💡 How it works
 
 Drum voices are synthesized with Web Audio API oscillators and noise buffers, shaped with gain envelopes. A lookahead scheduler keeps sequencer playback on time.
+
+## 📄 License
+
+MIT — free to use, modify, and share.

@@ -17,7 +17,6 @@
         </a>
         <div class="live-status"><span class="status-dot"></span><span id="statusText">READY TO PLAY</span></div>
       </header>
-
       <section class="intro" aria-labelledby="pageTitle">
         <div>
           <p class="eyebrow">YOUR POCKET RHYTHM STUDIO</p>
@@ -30,7 +29,6 @@
           <div class="frequency-caption"><span id="beatUnitLabel">quarter-note pulses</span><span class="frequency-divider">·</span><span id="beatPeriod">0.50 s per beat</span></div>
         </div>
       </section>
-
       <section class="control-panel" aria-label="Drum machine settings">
         <div class="tempo-control">
           <div class="control-heading">
@@ -44,7 +42,6 @@
           </div>
           <div class="range-ends"><span>40</span><span>240</span></div>
         </div>
-
         <div class="select-control">
           <label class="control-heading" for="meterSelect">TIME SIGNATURE</label>
           <div class="select-wrap">
@@ -58,7 +55,6 @@
           </div>
           <p class="control-hint">The shape of your bar</p>
         </div>
-
         <div class="select-control">
           <label class="control-heading" for="styleSelect">GROOVE</label>
           <div class="select-wrap">
@@ -72,7 +68,6 @@
           </div>
           <p class="control-hint">Pick a starting pattern</p>
         </div>
-
         <div class="select-control kit-control">
           <label class="control-heading" for="kitSelect">DRUM KIT</label>
           <div class="select-wrap">
@@ -85,7 +80,6 @@
           <p class="control-hint" id="kitHint">Warm, natural drum tones</p>
         </div>
       </section>
-
       <section class="sequencer-panel" aria-labelledby="sequencerTitle">
         <div class="sequencer-header">
           <div>
@@ -100,7 +94,6 @@
             <button class="clear-button" id="clearButton" type="button">Clear</button>
           </div>
         </div>
-
         <div class="kit-stage" id="kitStage" aria-label="Interactive drum kit">
           <div class="kit-pads" id="kitPads"></div>
         </div>
@@ -109,14 +102,12 @@
         <div class="sequencer-scroll">
           <div class="sequencer" id="sequencer" aria-label="Drum pattern step sequencer"></div>
         </div>
-
         <div class="sequencer-footer">
           <span><span class="legend-dot active-dot"></span> Active hit</span>
           <span><span class="legend-dot playhead-dot"></span> Playhead</span>
           <span class="frequency-note" id="soundFrequency">Tap a drum in the kit to preview its tone.</span>
         </div>
       </section>
-
       <footer class="footer">
         <span>MAKE A BEAT. MAKE IT YOURS.</span>
         <label class="volume-control" for="volumeSlider"><span>VOLUME</span><input id="volumeSlider" type="range" min="0" max="100" value="70" aria-label="Master volume"><span id="volumeOutput">70%</span></label>
