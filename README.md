@@ -1,27 +1,24 @@
-
-
 # Interactive Drum Machine
+A browser-based drum machine built with HTML, CSS, and JavaScript. No downloads or audio samples are needed—every drum sound is synthesized live with the Web Audio API.
 
-A browser-based drum machine built with HTML, CSS, and JavaScript.
-No downloads, no audio files — every sound is synthesized live
-with the Web Audio API.
 
 ## ▶️ Try it live
-
 **[Play the drum machine](https://tchidley.github.io/drum-machine/)**
+![Electric drum pad set](https://raw.githubusercontent.com/tchidley/drum-machine/main/electric-drum-set.png)
 
-![Drum machine screenshot](screenshot.png)
 
 ## ✨ Features
+- **Nine playable drum pads** — kick, snare, clap, closed and open hi-hat, crash, and three toms
+- **Tempo control** — adjust the tempo from 40 to 240 BPM
+- **Time signatures** — choose 3/4, 4/4, 5/4, or 6/8
+- **Preset grooves** — start with rock, funk, jazz, or disco, then customize the steps
+- **Step sequencer** — toggle hits for each sound and watch the playhead as the beat runs
+- **Two kit styles** — switch between acoustic and electronic sounds
 
-- **Interactive drum pads** — kick, snare, closed hi-hat, open hi-hat, clap, and tom
-- **Tempo control** — adjustable BPM slider
-- **Preset patterns** — load a beat instantly, then tweak it
-- **Keyboard playable** — trigger pads with your keys
-- **Visual feedback** — pads light up in time with the sound
-- **Mobile friendly** — works with touch on phones and tablets
+
 
 ## 🎹 Controls
+
 
 | Action | How |
 |---|---|
