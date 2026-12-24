@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111312">
+    <title>Pulse — Drum Machine</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Pulse drum machine home">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span>PULSE<span class="brand-sub">DRUM MACHINE</span></span>
+        </a>
+        <div class="live-status"><span class="status-dot"></span><span id="statusText">READY TO PLAY</span></div>
+      </header>
+
+      <section class="intro" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow">YOUR POCKET RHYTHM STUDIO</p>
+          <h1 id="pageTitle">Find your <span>groove.</span></h1>
+          <p class="intro-copy">Build a beat, shape the sound, and let it roll.</p>
+        </div>
+        <div class="frequency-card" aria-live="polite">
+          <div class="frequency-heading"><span class="pulse-icon" aria-hidden="true">∿</span> BEAT FREQUENCY</div>
+          <div class="frequency-value"><span id="frequencyValue">2.00</span><span class="frequency-unit">Hz</span></div>
+          <div class="frequency-caption"><span id="beatUnitLabel">quarter-note pulses</span><span class="frequency-divider">·</span><span id="beatPeriod">0.50 s per beat</span></div>
+        </div>
+      </section>
+
+      <section class="control-panel" aria-label="Drum machine settings">
+        <div class="tempo-control">
+          <div class="control-heading">
+            <label for="tempoSlider">TEMPO</label>
+            <div class="tempo-value"><output id="tempoOutput" for="tempoSlider">120</output><span>BPM</span></div>
+          </div>
+          <div class="tempo-slider-row">
+            <button class="nudge-button" id="tempoDown" type="button" aria-label="Decrease tempo">−</button>
+            <input id="tempoSlider" type="range" min="40" max="240" value="120" step="1" aria-label="Tempo in beats per minute">
+            <button class="nudge-button" id="tempoUp" type="button" aria-label="Increase tempo">+</button>
+          </div>
+          <div class="range-ends"><span>40</span><span>240</span></div>
+        </div>
+
+        <div class="select-control">
+          <label class="control-heading" for="meterSelect">TIME SIGNATURE</label>
+          <div class="select-wrap">
+            <select id="meterSelect">
+              <option value="4/4">4 / 4</option>
+              <option value="3/4">3 / 4</option>
+              <option value="5/4">5 / 4</option>
+              <option value="6/8">6 / 8</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">⌄</span>
+          </div>
+          <p class="control-hint">The shape of your bar</p>
+        </div>
+
+        <div class="select-control">
+          <label class="control-heading" for="styleSelect">GROOVE</label>
+          <div class="select-wrap">
+            <select id="styleSelect">
+              <option value="rock">Classic rock</option>
+              <option value="funk">Pocket funk</option>
+              <option value="jazz">Jazz ride</option>
+              <option value="disco">Four on the floor</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">⌄</span>
+          </div>
+          <p class="control-hint">Pick a starting pattern</p>
+        </div>
+
+        <div class="select-control kit-control">
+          <label class="control-heading" for="kitSelect">DRUM KIT</label>
+          <div class="select-wrap">
+            <select id="kitSelect">
+              <option value="acoustic">Acoustic · 5-piece</option>
+              <option value="electronic">Electronic · 808 style</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">⌄</span>
+          </div>
+          <p class="control-hint" id="kitHint">Warm, natural drum tones</p>
+        </div>
+      </section>
+
+      <section class="sequencer-panel" aria-labelledby="sequencerTitle">
+        <div class="sequencer-header">
+          <div>
+            <p class="eyebrow">STEP SEQUENCER</p>
+            <h2 id="sequencerTitle">Make it yours<span class="bar-count" id="barCount">16 STEPS</span></h2>
+          </div>
+          <div class="transport">
+            <button class="transport-button" id="playButton" type="button" aria-label="Play drum pattern">
+              <span class="play-symbol" id="playSymbol" aria-hidden="true">▶</span>
+              <span id="playLabel">Play beat</span>
+            </button>
+            <button class="clear-button" id="clearButton" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div class="sequencer-scroll">
+          <div class="sequencer" id="sequencer" aria-label="Drum pattern step sequencer"></div>
+        </div>
+
+        <div class="sequencer-footer">
+          <span><span class="legend-dot active-dot"></span> Active hit</span>
+          <span><span class="legend-dot playhead-dot"></span> Playhead</span>
+          <span class="frequency-note" id="soundFrequency">Tap a drum row to preview its tone.</span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>MAKE A BEAT. MAKE IT YOURS.</span>
+        <label class="volume-control" for="volumeSlider"><span>VOLUME</span><input id="volumeSlider" type="range" min="0" max="100" value="70" aria-label="Master volume"><span id="volumeOutput">70%</span></label>
+      </footer>
+    </main>
+    <div class="sr-only" id="announcer" aria-live="polite"></div>
+  </body>
+</html>
