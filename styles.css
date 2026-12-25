@@ -31,7 +31,7 @@ button { cursor: pointer; }
 .app-shell { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
 .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #252925; }
 .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .12em; }
-.brand-mark { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 9px; background: var(--accent); color: #14180e; font-size: 17px; letter-spacing: 0; }
+.brand-logo { display: block; width: 36px; height: 40px; object-fit: contain; }
 .brand-sub { display: block; margin-top: 2px; color: var(--muted); font: 500 8px 'DM Mono', monospace; letter-spacing: .16em; }
 .live-status, .frequency-heading, .eyebrow, .control-heading, .range-ends, .control-hint, .bar-count, .sequencer-footer, .footer { font-family: 'DM Mono', monospace; }
 .live-status { display: flex; align-items: center; gap: 8px; color: #a4ada6; font-size: 10px; letter-spacing: .1em; }
@@ -81,6 +81,13 @@ h2 { font-size: 22px; }
 .clear-button { height: 35px; padding: 0 12px; border: 1px solid #343a36; border-radius: 7px; background: transparent; color: #a3aca5; font-size: 10px; }
 .clear-button:hover { border-color: #68716b; color: var(--text); }
 
+.pattern-toolbar { display: grid; grid-template-columns: 1.15fr .8fr 1fr 1.15fr auto 1fr; align-items: end; gap: 10px; margin: -4px 0 8px; }
+.pattern-field { display: grid; min-width: 0; gap: 6px; color: #89938b; font: 8px 'DM Mono', monospace; letter-spacing: .08em; }
+.pattern-field select, .pattern-field input { width: 100%; height: 32px; min-width: 0; padding: 0 9px; border: 1px solid #343a36; border-radius: 6px; outline: 0; background: #202421; color: var(--text); font: 10px 'DM Sans', sans-serif; letter-spacing: 0; }
+.pattern-field select:focus-visible, .pattern-field input:focus-visible { border-color: var(--accent); }
+.midi-button { height: 32px; white-space: nowrap; }
+.midi-status { margin: 0 0 13px; color: #6f7a72; font: 9px 'DM Mono', monospace; }
+
 .kit-stage { overflow: hidden; margin-bottom: 20px; padding: 16px; border: 1px solid #303733; border-radius: 12px; background: radial-gradient(ellipse at 50% 0, #252b26, #191d1b 75%); }
 .kit-pads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .kit-pad { display: grid; min-height: 96px; place-items: stretch; padding: 0; border: 1px solid #404840; border-radius: 10px; background: #222723; color: var(--text); cursor: pointer; box-shadow: inset 0 1px rgba(255,255,255,.04), 0 5px 12px rgba(0,0,0,.16); transition: transform .12s, border-color .12s, background .12s, box-shadow .12s; }
@@ -102,7 +109,7 @@ h2 { font-size: 22px; }
 .grid-heading { display: flex; justify-content: space-between; margin: 0 0 9px; color: #768178; font: 8px 'DM Mono', monospace; letter-spacing: .1em; }
 
 .sequencer-scroll { overflow-x: auto; padding-bottom: 5px; }
-.sequencer { min-width: 700px; }
+.sequencer { min-width: 1000px; }
 .step-header, .track-row { display: grid; grid-template-columns: 129px repeat(var(--step-count), minmax(0, 1fr)); gap: 5px; align-items: center; }
 .step-header { margin-bottom: 7px; }
 .track-heading { color: #67716a; font: 8px 'DM Mono', monospace; letter-spacing: .1em; }
@@ -125,6 +132,15 @@ h2 { font-size: 22px; }
 .active-dot { background: var(--accent); }
 .playhead-dot { border: 1px solid #dfe8df; background: transparent; }
 .frequency-note { margin-left: auto; font-size: 9px; }
+.effects-panel { margin-top: 20px; padding: 15px 16px 13px; border: 1px solid #303733; border-radius: 9px; background: #171a18; }
+.effects-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.effects-heading .eyebrow { margin-bottom: 4px; font-size: 8px; }
+.effects-heading h3 { margin: 0; font: 600 15px 'Space Grotesk', sans-serif; }
+.effects-note { color: #657067; font: 8px 'DM Mono', monospace; letter-spacing: .1em; }
+.effect-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.effect-control { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 9px; color: #879188; font: 8px 'DM Mono', monospace; letter-spacing: .08em; }
+.effect-control input { grid-column: 1 / -1; width: 100%; }
+.effect-control output { color: var(--accent); font-size: 9px; letter-spacing: 0; }
 .footer { display: flex; justify-content: space-between; align-items: center; padding: 17px 2px 25px; color: #606a63; font-size: 8px; letter-spacing: .12em; }
 .volume-control { display: flex; align-items: center; gap: 10px; }
 .volume-control input { width: 78px; }
@@ -138,6 +154,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   .frequency-card { min-width: 190px; padding: 13px; }
   .control-panel { grid-template-columns: 1.2fr 1fr; gap: 20px 24px; }
   .tempo-control { grid-row: span 1; }
+  .pattern-toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .midi-button { width: 100%; }
 }
 
 @media (max-width: 520px) {
@@ -158,6 +176,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   .transport { gap: 6px; }
   .transport-button { height: 34px; padding: 0 10px; }
   .clear-button { height: 33px; padding: 0 9px; }
+  .pattern-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .midi-button { height: 32px; }
   .kit-stage { padding: 10px; }
   .kit-pads { gap: 8px; }
   .kit-pad { min-height: 82px; }
@@ -168,6 +188,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   .grid-heading { font-size: 7px; }
   .sequencer-footer { flex-wrap: wrap; gap: 9px 12px; }
   .frequency-note { flex-basis: 100%; margin-left: 0; }
+  .effects-panel { padding: 13px 11px; }
+  .effect-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
   .footer { align-items: flex-start; gap: 10px; font-size: 7px; }
   .volume-control { gap: 6px; }
   .volume-control input { width: 56px; }

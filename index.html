@@ -4,16 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111312">
-    <title>Pulse — Drum Machine</title>
+    <title>Chemmy Tunes — Drum Machine</title>
+    <link rel="icon" type="image/png" href="assets/chemmy-tunes-logo.png">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
     <main class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="Pulse drum machine home">
-          <span class="brand-mark" aria-hidden="true">P</span>
-          <span>PULSE<span class="brand-sub">DRUM MACHINE</span></span>
+        <a class="brand" href="#" aria-label="Chemmy Tunes drum machine home">
+          <img class="brand-logo" src="assets/chemmy-tunes-logo.png" alt="">
+          <span>CHEMMY TUNES<span class="brand-sub">DRUM MACHINE</span></span>
         </a>
         <div class="live-status"><span class="status-dot"></span><span id="statusText">READY TO PLAY</span></div>
       </header>
@@ -63,6 +64,13 @@
               <option value="funk">Pocket funk</option>
               <option value="jazz">Jazz ride</option>
               <option value="disco">Four on the floor</option>
+              <option value="techno">Techno</option>
+              <option value="tink">Tink</option>
+              <option value="tok">Tok</option>
+              <option value="club">Club</option>
+              <option value="toys">Toys</option>
+              <option value="hardcore">Hardcore</option>
+              <option value="jungle">Jungle</option>
             </select>
             <span class="select-chevron" aria-hidden="true">⌄</span>
           </div>
@@ -73,7 +81,15 @@
           <div class="select-wrap">
             <select id="kitSelect">
               <option value="acoustic">Acoustic · 5-piece</option>
-              <option value="electronic">Electronic · 808 style</option>
+              <option value="electronic">Electronic · digital</option>
+              <option value="analog">Analog · 6 voices</option>
+              <option value="techno">Techno · samples</option>
+              <option value="tink">Tink · samples</option>
+              <option value="tok">Tok · samples</option>
+              <option value="club">Club · samples</option>
+              <option value="toys">Toys · samples</option>
+              <option value="hardcore">Hardcore · samples</option>
+              <option value="jungle">Jungle · samples</option>
             </select>
             <span class="select-chevron" aria-hidden="true">⌄</span>
           </div>
@@ -83,7 +99,7 @@
       <section class="sequencer-panel" aria-labelledby="sequencerTitle">
         <div class="sequencer-header">
           <div>
-            <p class="eyebrow">9 DRUM SOUNDS · CLICK TO PLAY</p>
+            <p class="eyebrow" id="voiceCount">13 DRUM SOUNDS · CLICK TO PLAY</p>
             <h2 id="sequencerTitle">Make it yours<span class="bar-count" id="barCount">16 STEPS</span></h2>
           </div>
           <div class="transport">
@@ -91,9 +107,19 @@
               <span class="play-symbol" id="playSymbol" aria-hidden="true">▶</span>
               <span id="playLabel">Play beat</span>
             </button>
+            <button class="clear-button" id="saveButton" type="button">Save beat</button>
             <button class="clear-button" id="clearButton" type="button">Clear</button>
           </div>
         </div>
+        <div class="pattern-toolbar">
+          <label class="pattern-field"><span>PRESET GROOVE</span><select id="presetSelect" aria-label="Load a preset groove"></select></label>
+          <label class="pattern-field"><span>STEP LENGTH</span><select id="stepSelect" aria-label="Sequencer length"><option value="16">16 steps</option><option value="32">32 steps</option><option value="64" selected>64 steps</option></select></label>
+          <label class="pattern-field save-name-field"><span>BEAT NAME</span><input id="beatName" type="text" maxlength="32" value="My beat" aria-label="Saved beat name"></label>
+          <label class="pattern-field"><span>SAVED BEATS</span><select id="savedSelect" aria-label="Load a saved beat"><option value="">No saved beats</option></select></label>
+          <button class="clear-button midi-button" id="midiButton" type="button">Connect MIDI</button>
+          <label class="pattern-field midi-output-field"><span>MIDI OUTPUT</span><select id="midiOutputSelect" aria-label="Select MIDI output"><option value="">MIDI out · off</option></select></label>
+        </div>
+        <p class="midi-status" id="midiStatus" aria-live="polite">MIDI input: not connected · requires browser Web MIDI support and a connected interface.</p>
         <div class="kit-stage" id="kitStage" aria-label="Interactive drum kit">
           <div class="kit-pads" id="kitPads"></div>
         </div>
@@ -107,9 +133,18 @@
           <span><span class="legend-dot playhead-dot"></span> Playhead</span>
           <span class="frequency-note" id="soundFrequency">Tap a drum in the kit to preview its tone.</span>
         </div>
+        <section class="effects-panel" aria-label="Digital effects">
+          <div class="effects-heading"><div><p class="eyebrow">SHAPE YOUR SOUND</p><h3>Digital effects</h3></div><span class="effects-note">LIVE DSP · ALL KITS</span></div>
+          <div class="effect-controls">
+            <label class="effect-control"><span>REVERB</span><input id="reverbSlider" type="range" min="0" max="100" value="0" aria-label="Reverb amount"><output id="reverbOutput">0%</output></label>
+            <label class="effect-control"><span>DISTORTION</span><input id="distortionSlider" type="range" min="0" max="100" value="0" aria-label="Distortion amount"><output id="distortionOutput">0%</output></label>
+            <label class="effect-control"><span>DIGITAL DELAY</span><input id="delaySlider" type="range" min="0" max="100" value="0" aria-label="Digital delay amount"><output id="delayOutput">0%</output></label>
+            <label class="effect-control"><span>PHASER</span><input id="phaserSlider" type="range" min="0" max="100" value="0" aria-label="Phaser amount"><output id="phaserOutput">0%</output></label>
+          </div>
+        </section>
       </section>
       <footer class="footer">
-        <span>MAKE A BEAT. MAKE IT YOURS.</span>
+        <span>MAKE A BEAT. MAKE IT YOURS. · USB MIDI VIA A COMPATIBLE INTERFACE</span>
         <label class="volume-control" for="volumeSlider"><span>VOLUME</span><input id="volumeSlider" type="range" min="0" max="100" value="70" aria-label="Master volume"><span id="volumeOutput">70%</span></label>
       </footer>
     </main>
