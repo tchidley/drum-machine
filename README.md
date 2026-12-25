@@ -6,7 +6,7 @@ A browser-based drum machine built with HTML, CSS, and JavaScript. Drum voices a
 
 **[Play Chemmy Tunes](https://tchidley.github.io/drum-machine/)**
 
-![Electric drum pad set](https://raw.githubusercontent.com/tchidley/drum-machine/main/electric-drum-set.png)
+![Electric drum pad set](https://raw.githubusercontent.com/tchidley/drum-machine/main/danny-carey-drum-set.png)
 
 ## ✨ Features
 
